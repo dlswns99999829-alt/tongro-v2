@@ -114,6 +114,12 @@ with c5:
     if b2.button("새 점검", width='stretch'):
         load_preset(blank=True); st.rerun()
 
+# 양호로 바꾸면 가능성·중대성·메모 입력칸이 화면에서 빠지고, Streamlit이 그 값을 지워 KeyError가 난다.
+# 매번 값을 다시 넣어 두면 입력칸이 숨겨져도 값이 유지된다. (12/18 비조원 테스트에서 발견)
+for it in ITEMS:
+    for k, d in ((f"L_{it['no']}", it["L"]), (f"S_{it['no']}", it["S"]), (f"memo_{it['no']}", "")):
+        st.session_state[k] = st.session_state.get(k, d)
+
 answers = {it["no"]: dict(status=st.session_state[f"st_{it['no']}"], L=st.session_state[f"L_{it['no']}"],
                           S=st.session_state[f"S_{it['no']}"], memo=st.session_state[f"memo_{it['no']}"])
            for it in ITEMS}
