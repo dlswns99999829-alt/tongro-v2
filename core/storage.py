@@ -63,8 +63,7 @@ class SheetsStore:
         self.ws.append_rows([[str(r.get(k, "")) for k in COLUMNS] for r in recs], value_input_option="RAW")
 
     def read_all(self) -> list[dict]:
-        return self.ws.get_all_records(expected_headers=COLUMNS)
-
+                return self.ws.get_all_records(expected_headers=COLUMNS, numericise_ignore=["all"])
     def clear_demo(self):
         rows = self.ws.get_all_values()
         idx = COLUMNS.index("is_demo")
