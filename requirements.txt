@@ -1,0 +1,6 @@
+streamlit>=1.50          # 버튼 width='stretch' 사용
+pandas>=2.0
+altair>=5.0
+python-dotenv>=1.0
+gspread>=6.0          # Google Sheets 연동(선택). 미설정 시 SQLite 폴백
+google-auth>=2.0
